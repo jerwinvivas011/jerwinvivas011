@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jerwin Vivas | Network Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-color: #0b1020;
+      --bg-alt: #111729;
+      --text-color: #f4f7ff;
+      --accent-color: #4fd1c5;
+      --accent-soft: rgba(79, 209, 197, 0.15);
+      --card-bg: #151b2f;
+      --muted: #a4b1d9;
+      --border-radius: 14px;
+      --transition-fast: 0.2s ease;
+      --transition-med: 0.4s ease;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.4);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --muted-text: #9ca3af;
+      --accent: #4fd1c5;
+      --danger: #ef4444;
+    }
+
+    body.light {
+      --bg-color: #f5f7fb;
+      --bg-alt: #ffffff;
+      --text-color: #12141f;
+      --accent-color: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --card-bg: #ffffff;
+      --muted: #4b5563;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.15);
+
+      --muted-text: #6b7280;
+      --accent: #2563eb;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top left, #1a2540, #050814 55%, #020308);
+      color: var(--text-color);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 12px;
+      transition: background 0.6s ease, color 0.3s ease;
+    }
+
+    body.light {
+      background: radial-gradient(circle at top left, #e5edff, #f5f7fb 55%, #edf2ff);
+    }
+
+    /* Mobile: reduce outer padding so content fits nicely */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 8px;
+      }
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1100px;
+      background: linear-gradient(135deg, rgba(79, 209, 197, 0.06), rgba(129, 140, 248, 0.12)),
+                  var(--bg-alt);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      position: relative;
+    }
+
+    @media (max-width: 600px) {
+      .shell {
+        border-radius: 18px;
+      }
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      background: radial-gradient(circle at top left, rgba(79, 209, 197, 0.14), transparent 55%);
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid var(--accent-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::before {
+      content: "";
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      background: conic-gradient(from 200deg, var(--accent-color), transparent, var(--accent-color));
+      opacity: 0.4;
+      animation: spin 6s linear infinite;
+    }
+
+    .logo-mark span {
+      position: relative;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .theme-toggle {
+      position: relative;
+      width: 50px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    body.light .theme-toggle { background: #e5edff; }
+
+    .theme-toggle span {
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0 4px;
+      user-select: none;
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent-color);
+      box-shadow: 0 0 10px rgba(79, 209, 197, 0.6);
+      transform: translateX(0);
+      transition: transform var(--transition-fast);
+    }
+
+    body.light .toggle-knob {
+      transform: translateX(22px);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+    }
+
+    .badge-role {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+    }
+
+    body.light .badge-role { background: #e5edff; }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 22px;
+      padding: 22px 24px 24px;
+    }
+
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 14px 12px 16px;
+        gap: 16px;
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-text h1 {
+      font-size: clamp(1.9rem, 1.4rem + 1.2vw, 2.3rem);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-text h1 span.name { color: var(--accent-color); }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-color);
+      font-size: 0.75rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-highlight-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-color);
+      box-shadow: 0 0 10px rgba(79, 209, 197, 0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background var(--transition-fast),
+                  transform var(--transition-fast),
+                  box-shadow var(--transition-fast),
+                  color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-color), #60a5fa);
+      color: white;
+      box-shadow: 0 10px 20px rgba(79, 209, 197, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 28px rgba(79, 209, 197, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.5);
+      color: var(--text-color);
+    }
+
+    body.light .btn-ghost:hover { background: #e5edff; }
+
+    .hero-meta {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-color);
+      opacity: 0.8;
+    }
+
+    /* Profile card */
+    .profile-card {
+      position: relative;
+      background: radial-gradient(circle at top, rgba(79, 209, 197, 0.18), transparent 55%);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform var(--transition-med), box-shadow var(--transition-med);
+    }
+
+    .profile-card:hover {
+      transform: translateY(-4px) rotateX(4deg) rotateY(-4deg);
+      box-shadow: 0 26px 60px rgba(15, 23, 42, 0.65);
+    }
+
+    .profile-photo-wrapper {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 10px;
+      border-radius: 999px;
+      padding: 4px;
+      background: radial-gradient(circle at 20% 20%, #4fd1c5, #6366f1, #f97316);
+      position: relative;
+      overflow: visible;
+      cursor: pointer;
+      transition: transform var(--transition-med);
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s ease, border-radius 0.45s ease, filter 0.45s ease;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      display: block;
+    }
+
+    .profile-photo::before,
+    .profile-photo::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      inset: 6px;
+      opacity: 0;
+      transform: scale(1.4) rotate(12deg);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .profile-photo::after {
+      border-style: dotted;
+      inset: 10px;
+      transform: scale(1.7) rotate(-15deg);
+    }
+
+    .profile-photo-wrapper:hover .profile-photo {
+      border-radius: 34% 66% 65% 35% / 45% 38% 62% 55%;
+      transform: rotate(-4deg) translateY(-4px) scale(1.06);
+      filter: hue-rotate(25deg) contrast(1.08) saturate(1.25);
+      animation: wobble 0.45s ease-in-out alternate 1;
+    }
+
+    .profile-photo-wrapper:hover .profile-photo::before {
+      opacity: 0.95;
+      transform: scale(1.05) rotate(360deg);
+    }
+
+    .profile-photo-wrapper:hover .profile-photo::after {
+      opacity: 0.85;
+      transform: scale(1.25) rotate(-360deg);
+    }
+
+    @keyframes wobble {
+      0%   { transform: rotate(-3deg) translateY(-4px) scale(1.02); }
+      50%  { transform: rotate(4deg) translateY(-2px) scale(1.08); }
+      100% { transform: rotate(-4deg) translateY(-4px) scale(1.06); }
+    }
+
+    /* TWO-PIECE WACKY HAND - JS controlled */
+    .wacky-arm {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 60px;
+      pointer-events: none;
+      transform-origin: 0% 100%;
+      transform: translateY(12px) rotate(0deg);
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.6s ease;
+    }
+
+    .wacky-arm.show {
+      opacity: 1;
+      transform: translateY(0) rotate(18deg);
+      animation: armWave 0.9s ease-in-out infinite;
+    }
+
+    @keyframes armWave {
+      0%   { transform: translateY(0) rotate(16deg); }
+      25%  { transform: translateY(-1px) rotate(26deg); }
+      50%  { transform: translateY(0) rotate(18deg); }
+      75%  { transform: translateY(-1px) rotate(28deg); }
+      100% { transform: translateY(0) rotate(16deg); }
+    }
+
+    .wacky-arm .sleeve {
+      position: absolute;
+      bottom: 8px;
+      left: 6px;
+      width: 42px;
+      height: 18px;
+      background: #111827;
+      border-radius: 0 12px 12px 0;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .wacky-arm .cuff {
+      position: absolute;
+      bottom: 8px;
+      left: 40px;
+      width: 11px;
+      height: 17px;
+      background: #f9fafb;
+      border-radius: 0 3px 3px 0;
+      border: 1px solid rgba(15, 23, 42, 0.4);
+    }
+
+    .wacky-arm .cuff::before {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 999px;
+      background: #94a3b8;
+      top: 50%;
+      right: 3px;
+      transform: translateY(-50%);
+    }
+
+    .wacky-arm .hand {
+      position: absolute;
+      bottom: 14px;
+      left: -2px;
+      width: 20px;
+      height: 18px;
+      background: #f4c7a3;
+      border-radius: 10px 10px 8px 8px;
+      box-shadow: 0 0 3px rgba(15, 23, 42, 0.3);
+    }
+
+    .wacky-arm .hand::before {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 8px;
+      background: #f4c7a3;
+      border-radius: 8px;
+      bottom: 1px;
+      right: -5px;
+      transform: rotate(20deg);
+      box-shadow: 0 0 2px rgba(15, 23, 42, 0.25);
+    }
+
+    .finger {
+      position: absolute;
+      width: 4px;
+      height: 12px;
+      background: #f4c7a3;
+      border-radius: 8px;
+      top: -8px;
+      box-shadow: 0 0 2px rgba(15, 23, 42, 0.2);
+    }
+
+    .finger.f1 { left: 3px; }
+    .finger.f2 { left: 9px; }
+
+    .profile-tag {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .profile-name {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .profile-title {
+      font-size: 0.85rem;
+      color: var(--accent-color);
+      margin-bottom: 8px;
+    }
+
+    .profile-location {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .profile-location span { opacity: 0.9; }
+
+    .profile-meta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.75rem;
+    }
+
+    .profile-meta-item {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+
+    body.light .profile-meta-item { background: #e5edff; }
+
+    .profile-socials {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chip-link {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      color: var(--accent-color);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, border-style 0.2s ease, transform 0.2s ease;
+    }
+
+    .chip-link:hover {
+      background: var(--accent-soft);
+      border-style: solid;
+      transform: translateY(-1px);
+    }
+
+    .profile-footnote {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .section-block {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-pill {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--accent-color);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    body.light .section-pill { background: #e5edff; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .skill-item {
+      font-size: 0.8rem;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    body.light .skill-item { background: #eef2ff; }
+
+    .skill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-color);
+      opacity: 0.75;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .timeline-item { margin-bottom: 10px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .timeline-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .timeline-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .timeline-list {
+      list-style-position: outside;
+      padding-left: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .small-chip {
+      font-size: 0.74rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .small-chip:hover {
+      background: rgba(79, 209, 197, 0.15);
+      border-color: var(--accent-color);
+    }
+
+    body.light .small-chip { background: #e5edff; }
+
+    .project-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .project-list li {
+      margin-bottom: 4px;
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .project-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent-color);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 10px 20px 12px;
+      font-size: 0.72rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 650px) {
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 14px 14px;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    a { color: var(--accent-color); }
+    a:hover { text-decoration: underline; }
+
+    /* Topology */
+    .topology-wrapper { margin-bottom: 14px; }
+    .topology-container {
+      position: relative;
+      border-radius: 16px;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      background:
+        radial-gradient(circle at top left, rgba(79, 209, 197, 0.08), transparent 60%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+      height: 180px;
+      overflow: hidden;
+    }
+    body.light .topology-container {
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 60%),
+        linear-gradient(135deg, #eff3ff, #dbe5ff);
+    }
+    .topology-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.6;
+    }
+    .node {
+      position: absolute;
+      border-radius: 12px;
+      padding: 6px 8px;
+      font-size: 0.7rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      color: #e5edff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 10px rgba(15, 23, 42, 0.9);
+      animation: nodePulse 3.5s ease-in-out infinite;
+    }
+    body.light .node {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 0 12px rgba(148, 163, 184, 0.6);
+    }
+    .node-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      box-shadow: 0 0 12px rgba(79, 209, 197, 0.9);
+    }
+    .node--cloud { top: 14px; left: 50%; transform: translateX(-50%); }
+    .node--core { top: 76px; left: 50%; transform: translateX(-50%); animation-delay: 0.6s; }
+    .node--left { bottom: 18px; left: 12%; animation-delay: 0.3s; }
+    .node--right { bottom: 18px; right: 12%; animation-delay: 0.9s; }
+    @keyframes nodePulse {
+      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 10px rgba(15, 23, 42, 0.9); }
+      50%      { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 18px rgba(79, 209, 197, 0.8); }
+    }
+    .link {
+      position: absolute;
+      border-radius: 999px;
+      background: linear-gradient(to right, rgba(148, 163, 184, 0.5), rgba(148, 163, 184, 0.3));
+      overflow: hidden;
+    }
+    .link--cloud-core {
+      top: 54px; left: 50%; width: 2px; height: 32px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, rgba(148, 163, 184, 0.6), rgba(148, 163, 184, 0.2));
+    }
+    .link--core-left {
+      bottom: 60px; left: 24%; width: 32%; height: 2px;
+      background: linear-gradient(to right, rgba(148, 163, 184, 0.6), rgba(148, 163, 184, 0.2));
+    }
+    .link--core-right {
+      bottom: 60px; right: 24%; width: 32%; height: 2px;
+      background: linear-gradient(to left, rgba(148, 163, 184, 0.6), rgba(148, 163, 184, 0.2));
+    }
+    .packet {
+      position: absolute;
+      width: 7px; height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+    .packet--down { left: 50%; animation: packetDown 3s linear infinite; }
+    .packet--left { bottom: 60px; animation: packetLeft 3.2s linear infinite; }
+    .packet--right { bottom: 60px; animation: packetRight 3.2s linear infinite; }
+    @keyframes packetDown {
+      0%   { top: 54px; transform: translate(-50%, -50%); opacity: 0; }
+      10%  { opacity: 1; }
+      50%  { top: 86px; transform: translate(-50%, -50%); opacity: 1; }
+      90%  { opacity: 0; }
+      100% { top: 86px; transform: translate(-50%, -50%); opacity: 0; }
+    }
+    @keyframes packetLeft {
+      0%   { left: 24%; transform: translate(-50%, -50%); opacity: 0; }
+      10%  { opacity: 1; }
+      50%  { left: 56%; transform: translate(-50%, -50%); opacity: 1; }
+      90%  { opacity: 0; }
+      100% { left: 56%; transform: translate(-50%, -50%); opacity: 0; }
+    }
+    @keyframes packetRight {
+      0%   { right: 24%; transform: translate(50%, -50%); opacity: 0; }
+      10%  { opacity: 1; }
+      50%  { right: 56%; transform: translate(50%, -50%); opacity: 1; }
+      90%  { opacity: 0; }
+      100% { right: 56%; transform: translate(50%, -50%); opacity: 0; }
+    }
+    .topology-label {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      font-size: 0.68rem;
+      color: rgba(148, 163, 184, 0.85);
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 1.1rem 1.1rem 1rem;
+      border-radius: 18px;
+      background: radial-gradient(circle at top, rgba(63,196,255,0.18) 0, var(--card-bg) 52%);
+      border: 1px solid rgba(63,196,255,0.2);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+
+    body.light .hero-visual {
+      box-shadow: 0 16px 32px rgba(40,60,130,0.20);
+      border-color: rgba(0,91,255,0.18);
+    }
+
+    .hero-visual-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--muted-text);
+    }
+
+    .hero-visual-dots {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .hero-visual-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+    }
+
+    .hero-visual-dot:nth-child(1) { background: #ff5f57; }
+    .hero-visual-dot:nth-child(2) { background: #ffbd2e; }
+    .hero-visual-dot:nth-child(3) { background: #28c840; }
+
+    .hero-visual-title {
+      font-weight: 500;
+    }
+
+    .hero-visual-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(63,196,255,0.4);
+      color: var(--accent);
+      background: rgba(4,10,24,0.8);
+      font-size: 0.72rem;
+    }
+
+    body.light .hero-visual-status {
+      background: rgba(255,255,255,0.85);
+    }
+
+    .hero-visual-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.6rem;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--muted-text);
+    }
+
+    .hero-visual-metrics {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .metric-pill {
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.06);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.25rem;
+    }
+
+    body.light .metric-pill {
+      background: rgba(255,255,255,0.8);
+      border-color: rgba(0,0,0,0.04);
+    }
+
+    .metric-pill strong {
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .hero-visual-legend {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .legend-dot.secondary {
+      background: #7f5dff;
+    }
+
+    .legend-dot.danger {
+      background: var(--danger);
+    }
+
+    /* -------------------------------------------------
+       Chatbot
+       ------------------------------------------------- */
+    .chatbot-launcher {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+    }
+
+    @media (max-width: 600px) {
+      .chatbot-launcher {
+        bottom: 14px;
+        right: 14px;
+      }
+    }
+
+    .chatbot-toggle-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 20% 0, #4fd1c5, #6366f1);
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.6);
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chatbot-toggle-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 45px rgba(15, 23, 42, 0.75);
+    }
+
+    .chatbot-toggle-btn span {
+      font-size: 1.4rem;
+    }
+
+    .chatbot-toggle-label {
+      position: absolute;
+      right: 64px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5edff;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      white-space: nowrap;
+    }
+
+    body.light .chatbot-toggle-label {
+      background: #f9fafb;
+      color: #111827;
+    }
+
+    @media (max-width: 400px) {
+      .chatbot-toggle-label {
+        display: none;
+      }
+    }
+
+    .chatbot-window {
+      position: fixed;
+      bottom: 90px;
+      right: 24px;
+      width: 320px;
+      max-width: calc(100% - 32px);
+      max-height: 70vh;
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.85);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px) scale(0.98);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 9998;
+    }
+
+    @media (max-width: 600px) {
+      .chatbot-window {
+        right: 10px;
+        left: 10px;
+        width: auto;
+        max-height: 80vh;
+        bottom: 80px;
+      }
+    }
+
+    body.light .chatbot-window {
+      background: #ffffff;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .chatbot-window.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .chatbot-header {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: radial-gradient(circle at top left, rgba(79, 209, 197, 0.22), transparent 60%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .chatbot-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chatbot-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, #4fd1c5, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #f9fafb;
+      box-shadow: 0 0 8px rgba(79, 209, 197, 0.9);
+    }
+
+    .chatbot-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .chatbot-subtitle {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .chatbot-close-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.05rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+    }
+
+    .chatbot-close-btn:hover {
+      background: rgba(15, 23, 42, 0.15);
+    }
+
+    .chatbot-body {
+      padding: 8px 10px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 0.8rem;
+      scrollbar-width: thin;
+    }
+
+    .chatbot-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chatbot-body::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.7);
+      border-radius: 999px;
+    }
+
+    .chatbot-message {
+      margin-bottom: 6px;
+      display: flex;
+    }
+
+    .chatbot-message.bot { justify-content: flex-start; }
+    .chatbot-message.user { justify-content: flex-end; }
+
+    .chatbot-bubble {
+      max-width: 80%;
+      padding: 6px 9px;
+      border-radius: 12px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .chatbot-message.bot .chatbot-bubble {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted-text);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    body.light .chatbot-message.bot .chatbot-bubble {
+      background: #eef2ff;
+    }
+
+    .chatbot-message.user .chatbot-bubble {
+      background: linear-gradient(135deg, var(--accent-color), #6366f1);
+      color: #f9fafb;
+      border-radius: 12px 12px 2px 12px;
+    }
+
+    .chatbot-footer {
+      padding: 8px 8px 9px;
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chatbot-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-color);
+      outline: none;
+    }
+
+    body.light .chatbot-input {
+      background: #f9fafb;
+    }
+
+    .chatbot-input::placeholder {
+      color: var(--muted);
+    }
+
+    .chatbot-send-btn {
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-color);
+      color: #f9fafb;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .chatbot-send-btn span {
+      font-size: 1rem;
+    }
+
+    .chatbot-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 5px 8px 0;
+      font-size: 0.7rem;
+    }
+
+    .chatbot-suggestion-chip {
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      padding: 3px 7px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .chatbot-suggestion-chip:hover {
+      background: rgba(15, 23, 42, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="logo">
+        <div class="logo-mark"><span>JV</span></div>
+        <span>Network Portfolio</span>
+      </div>
+      <div class="nav-right">
+        <div class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span>☾</span>
+          <span>☀</span>
+          <div class="toggle-knob"></div>
+        </div>
+        <span class="badge-role">Network Support & Aspiring Network Engineer</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- LEFT COLUMN -->
+      <section>
+        <!-- HERO -->
+        <div class="hero">
+          <div class="hero-text">
+            <div class="hero-highlight">
+              <div class="hero-highlight-dot"></div>
+              <span>Available for Network & IT Support Roles</span>
+            </div>
+            <h1>
+              Hi, I'm <span class="name">Jerwin</span><br />
+              Network Support & Aspiring Network Engineer
+            </h1>
+            <p class="hero-subtitle">
+              IT professional with hands-on experience in network support, structured cabling,
+              and technical support. I maintain reliable
+              infrastructure that keeps businesses connected and secure.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="JERWIN-VIVAS-RESUME_Updated.pdf" download>
+                 Download Resume (PDF)
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span>Based in Tanauan City, Batangas</span>
+              <span>Focused on Enterprise IT & Networks</span>
+            </div>
+          </div>
+
+          <!-- PROFILE CARD WITH JS-CONTROLLED WACKY HAND -->
+          <aside class="profile-card">
+            <div class="profile-photo-wrapper" id="profileHover" title="Move your mouse over me!">
+              <div class="profile-photo">
+                <img src="JERWIN-VIVAS.jpg" alt="Jerwin H. Vivas" />
+                <div class="wacky-arm" id="wackyHand">
+                  <div class="cuff"></div>
+                  <div class="sleeve"></div>
+                  <div class="hand">
+                    <div class="finger f1"></div>
+                    <div class="finger f2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="profile-tag">Network Support</div>
+            <div class="profile-name">Jerwin H. Vivas</div>
+            <div class="profile-title">Network Support & Aspiring Network Engineer</div>
+            <div class="profile-location">
+               <span>Brgy. Balele, Tanauan City, Batangas</span>
+            </div>
+            <div class="profile-meta">
+              <div class="profile-meta-item">Experience: 1+ yrs</div>
+              <div class="profile-meta-item">Cisco Networking</div>
+            </div>
+            <div class="profile-socials">
+              <a class="chip-link" href="mailto:jerwinvivas011@gmail.com">Email</a>
+              <a class="chip-link" href="tel:+639953634632">Call</a>
+            </div>
+            <p class="profile-footnote"></p>
+          </aside>
+        </div>
+
+        <!-- Network Engineer Animation -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-header">
+            <div class="hero-visual-dots">
+              <span class="hero-visual-dot"></span>
+              <span class="hero-visual-dot"></span>
+              <span class="hero-visual-dot"></span>
+            </div>
+            <div class="hero-visual-title">Live Network Topology – Lab View</div>
+          </div>
+
+          <!-- TOPOLOGY ANIMATION -->
+          <section class="topology-wrapper">
+            <div class="section-header" style="margin-bottom:6px;">
+              <h2 class="section-title">Network Topology</h2>
+              <span class="section-pill">Animated Traffic Flow</span>
+            </div>
+            <div class="topology-container">
+              <div class="topology-grid"></div>
+
+              <!-- NODES -->
+              <div class="node node--cloud">
+                <div class="node-dot"></div>
+                <span>Internet / Cloud</span>
+              </div>
+              <div class="node node--core">
+                <div class="node-dot"></div>
+                <span>Core Switch</span>
+              </div>
+              <div class="node node--left">
+                <div class="node-dot"></div>
+                <span>Access Switch (Office)</span>
+              </div>
+              <div class="node node--right">
+                <div class="node-dot"></div>
+                <span>Server / VM Host</span>
+              </div>
+
+              <!-- LINKS -->
+              <div class="link link--cloud-core"></div>
+              <div class="link link--core-left"></div>
+              <div class="link link--core-right"></div>
+
+              <!-- PACKETS -->
+              <div class="packet packet--down"></div>
+              <div class="packet packet--left"></div>
+              <div class="packet packet--right"></div>
+
+              <div class="topology-label">Simulated topology · Designed & supported by Jerwin</div>
+            </div>
+            <div class="hero-visual-footer">
+              <div class="hero-visual-metrics">
+                <div class="metric-pill">
+                  <strong>Latency:</strong>
+                  <span>3.5 ms</span>
+                </div>
+                <div class="metric-pill">
+                  <strong>Uptime:</strong>
+                  <span>99.99%</span>
+                </div>
+                <div class="metric-pill">
+                  <strong>Tickets today:</strong>
+                  <span>12 resolved</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SKILLS -->
+        <section class="section-block" id="skills">
+          <div class="section-header">
+            <h2 class="section-title">Core Skills</h2>
+            <span class="section-pill">Network & IT Infrastructure</span>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-item"><span class="skill-dot"></span><span>Network Support</span></div>
+            <div class="skill-item"><span class="skill-dot"></span><span>Structured Cabling Installation</span></div>
+            <div class="skill-item"><span class="skill-dot"></span><span>Fiber Optic Installation</span></div>
+            <div class="skill-item"><span class="skill-dot"></span><span>VMware Infrastructure (vSphere)</span></div>
+            <div class="skill-item"><span class="skill-dot"></span><span>Tape Backup & EML/MSL Libraries</span></div>
+            <div class="skill-item"><span class="skill-dot"></span><span>Vulnerability Patching</span></div>
+            <div class="skill-item"><span class="skill-dot"></span><span>Programming Fundamentals</span></div>
+            <div class="skill-item"><span class="skill-dot"></span><span>Time Management & Collaboration</span></div>
+            <div class="skill-item"><span class="skill-dot"></span><span>Problem Solving & Communication</span></div>
+          </div>
+        </section>
+
+        <!-- INTERNSHIP -->
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">Internship Experience</h2>
+            <span class="section-pill">Real-world Training</span>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-title">Networking & System Administration Intern</div>
+            <div class="timeline-subtitle">STMicroelectronics, Inc. – DTIT Infrastructure Solutions</div>
+            <div class="timeline-meta">1080 Hours · 2023–2024</div>
+            <ul class="timeline-list">
+              <li>Experienced in Network Support and Network Associate role for office and production areas.</li>
+              <li>Provided user and desktop support, including installation of Office applications.</li>
+              <li>Supported network operations and large-scale projects like intranet improvements and patching.</li>
+              <li>Learned to commission and deploy virtual machines using VMware vSphere.</li>
+              <li>Managed tape backups and handled EML and MSL tape libraries.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- PROJECTS & CERTS -->
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">Projects & Certifications</h2>
+            <span class="section-pill">Highlights</span>
+          </div>
+          <div class="two-col">
+            <!-- PROJECTS -->
+            <div>
+              <h3 style="font-size:0.9rem; margin-bottom:6px;">Selected Projects</h3>
+              <ul class="project-list">
+                <li>CCTV Installation and Relocation – FEU Silang</li>
+                <li>Structured Cabling Installation – KWater</li>
+                <li>Network Refresh Phase 2 Structured Cabling Installation – Asian Institute of Management</li>
+                <li>Biometrics & Access Control Installation and Configuration – Asian Institute of Management</li>
+              </ul>
+            </div>
+            <!-- CERTIFICATIONS -->
+            <div>
+              <h3 style="font-size:0.9rem; margin-bottom:6px;">Certifications</h3>
+              <div class="chips-row">
+                <a class="small-chip" href="Google IT Support.pdf" target="_blank">Google IT Support Professional (2024)</a>
+                <a class="small-chip" href="Alantek Open Cabling Installer - AOCI (2024).pdf" target="_blank">Alantek Open Cabling Installer – AOC1 (2024)</a>
+                <a class="small-chip" href="Fortinet Certified Fundamentals (2025).pdf" target="_blank">Fortinet Certified Fundamentals (2025)</a>
+                <a class="small-chip" href="Fortinet Certified Associate (2025).pdf" target="_blank">Fortinet Certified Associate (2025)</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <aside>
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">Professional Summary</h2>
+            <span class="section-pill">Who I Am</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">
+            I am a highly motivated IT professional with experience in networking and technical support.
+            My focus is on building stable, well-documented, and secure infrastructure that supports business operations.
+          </p>
+          <p style="font-size:0.82rem; color:var(--muted);">
+            From IT Specialist into Network Support, I enjoy solving complex technical problems and continuously improving IT environments.
+          </p>
+        </section>
+
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">Contact</h2>
+            <span class="section-pill">Let’s Connect</span>
+          </div>
+          <ul style="list-style:none; font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
+            <li><strong>Phone:</strong> 0995-363-4632</li>
+            <li><strong>Email:</strong> <a href="mailto:jerwinvivas011@gmail.com">jerwinvivas011@gmail.com</a></li>
+            <li><strong>Location:</strong> Tanauan City, Batangas, Philippines</li>
+          </ul>
+        </section>
+
+        <!-- EDUCATION & EXPERIENCE -->
+        <section class="section-block" id="experience">
+          <div class="section-header">
+            <h2 class="section-title">Education & Experience</h2>
+            <span class="section-pill">Professional Journey</span>
+          </div>
+          <div class="two-col">
+            <!-- EDUCATION -->
+            <div>
+              <h3 style="font-size:0.9rem; margin-bottom:6px;">Education</h3>
+              <div class="timeline-item">
+                <div class="timeline-title">
+                  Bachelor of Industrial Technology, Major in Computer Technology
+                </div>
+                <div class="timeline-subtitle">
+                  Batangas State University JPLPC-Malvar Campus
+                </div>
+                <div class="timeline-meta">
+                  Cum Laude · 2020–2024
+                </div>
+              </div>
+            </div>
+
+            <!-- WORK EXPERIENCE -->
+            <div>
+              <h3 style="font-size:0.9rem; margin-bottom:6px;">Work Experience</h3>
+
+              <!-- Network Support – Omnicom System Corporation -->
+              <div class="timeline-item">
+                <div class="timeline-title">Network Support</div>
+                <div class="timeline-subtitle">Omnicom System Corporation</div>
+                <div class="timeline-meta">October 2025 – Present</div>
+                <ul class="timeline-list">
+                  <li>Provided network support and coordination for environments integrated with STMicroelectronics infrastructure.</li>
+                  <li>Collaborated on large-scale projects such as RMR STP Migration and Palo Alto Migration.</li>
+                  <li>Assisted in troubleshooting connectivity and security issues during and after migration activities.</li>
+                </ul>
+              </div>
+
+              <!-- IT Specialist – Canviz -->
+              <div class="timeline-item">
+                <div class="timeline-title">IT Specialist</div>
+                <div class="timeline-subtitle">Canviz IT and Communication Services</div>
+                <div class="timeline-meta">June 2024 – Present</div>
+                <ul class="timeline-list">
+                  <li>Installed and tested Cat5e, Cat6, and fiber optic cables for data and voice networks.</li>
+                  <li>Designed and implemented structured cabling systems based on client requirements.</li>
+                  <li>Provided first-level technical support for hardware, software, and network issues.</li>
+                  <li>Installed, configured, and updated operating systems, applications, and antivirus software.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Jerwin H. Vivas · Network Support & Aspiring Network Engineer</div>
+      <div class="footer-links">
+        <a href="mailto:jerwinvivas011@gmail.com">Email</a>
+        <a href="tel:+639953634632">Call</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Chatbot Widget -->
+  <div class="chatbot-launcher">
+    <button class="chatbot-toggle-btn" id="chatbotToggle" aria-label="Chat with Jerwin assistant">
+      <span>💬</span>
+      <div class="chatbot-toggle-label">Ask about Jerwin</div>
+    </button>
+
+    <div class="chatbot-window" id="chatbotWindow" aria-label="Jerwin portfolio assistant">
+      <div class="chatbot-header">
+        <div class="chatbot-header-left">
+          <div class="chatbot-avatar">JV</div>
+          <div>
+            <div class="chatbot-title">Portfolio Assistant</div>
+            <div class="chatbot-subtitle">Ask about skills, experience & contact</div>
+          </div>
+        </div>
+        <button class="chatbot-close-btn" id="chatbotClose" aria-label="Close chat">×</button>
+      </div>
+      <div class="chatbot-suggestions">
+        <button class="chatbot-suggestion-chip" data-question="What are your core skills?">
+          Core skills
+        </button>
+        <button class="chatbot-suggestion-chip" data-question="Tell me about your work experience.">
+          Work experience
+        </button>
+        <button class="chatbot-suggestion-chip" data-question="How can I contact you?">
+          Contact details
+        </button>
+      </div>
+      <div class="chatbot-body" id="chatbotMessages">
+        <div class="chatbot-message bot">
+          <div class="chatbot-bubble">
+            Hi, I'm your assistant for Jerwin's portfolio. You can ask me about his skills, experience, projects, and how to contact him.
+          </div>
+        </div>
+      </div>
+      <form class="chatbot-footer" id="chatbotForm">
+        <input
+          type="text"
+          class="chatbot-input"
+          id="chatbotInput"
+          placeholder="Ask something about Jerwin..."
+          autocomplete="off"
+        />
+        <button class="chatbot-send-btn" type="submit">
+          Send <span>➤</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Theme handling with localStorage
+    const body = document.body;
+    const themeToggle = document.getElementById("themeToggle");
+    const storedTheme = localStorage.getItem("theme");
+
+    if (storedTheme === "light") {
+      body.classList.add("light");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      body.classList.toggle("light");
+      const isLight = body.classList.contains("light");
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+    });
+
+    // Wacky hand hover
+    const profileHover = document.getElementById("profileHover");
+    const wackyHand = document.getElementById("wackyHand");
+
+    if (profileHover && wackyHand) {
+      profileHover.addEventListener("mouseenter", () => {
+        wackyHand.classList.add("show");
+      });
+      profileHover.addEventListener("mouseleave", () => {
+        wackyHand.classList.remove("show");
+      });
+    }
+
+    // Chatbot logic
+    const chatbotToggle = document.getElementById("chatbotToggle");
+    const chatbotWindow = document.getElementById("chatbotWindow");
+    const chatbotClose  = document.getElementById("chatbotClose");
+    const chatbotForm   = document.getElementById("chatbotForm");
+    const chatbotInput  = document.getElementById("chatbotInput");
+    const chatbotMessages = document.getElementById("chatbotMessages");
+    const suggestionChips = document.querySelectorAll(".chatbot-suggestion-chip");
+
+    function toggleChat(open) {
+      const isOpen = typeof open === "boolean" ? open : !chatbotWindow.classList.contains("open");
+      if (isOpen) {
+        chatbotWindow.classList.add("open");
+        setTimeout(() => chatbotInput && chatbotInput.focus(), 120);
+      } else {
+        chatbotWindow.classList.remove("open");
+      }
+    }
+
+    chatbotToggle.addEventListener("click", () => toggleChat());
+    chatbotClose.addEventListener("click", () => toggleChat(false));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") toggleChat(false);
+    });
+
+    suggestionChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const q = chip.getAttribute("data-question");
+        if (!q) return;
+        sendUserMessage(q);
+        respondToUser(q);
+      });
+    });
+
+    chatbotForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = chatbotInput.value.trim();
+      if (!text) return;
+      sendUserMessage(text);
+      chatbotInput.value = "";
+      respondToUser(text);
+    });
+
+    function sendUserMessage(text) {
+      const msg = document.createElement("div");
+      msg.className = "chatbot-message user";
+      msg.innerHTML = '<div class="chatbot-bubble"></div>';
+      msg.querySelector(".chatbot-bubble").textContent = text;
+      chatbotMessages.appendChild(msg);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function sendBotMessage(text) {
+      const msg = document.createElement("div");
+      msg.className = "chatbot-message bot";
+      msg.innerHTML = '<div class="chatbot-bubble"></div>';
+      msg.querySelector(".chatbot-bubble").textContent = text;
+      chatbotMessages.appendChild(msg);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    // Simple portfolio-aware responses
+    function respondToUser(rawText) {
+      const text = rawText.toLowerCase();
+
+      let reply =
+        "Thanks for your question. I can help with skills, experience, projects, certifications and contact details.";
+
+      if (text.includes("skill")) {
+        reply =
+          "Jerwin’s core skills include:\n" +
+          "- Network support & troubleshooting\n" +
+          "- Structured cabling (Cat5e, Cat6, fiber) and CCTV\n" +
+          "- VMware vSphere (VM deployment & support)\n" +
+          "- Tape backup / EML & MSL libraries\n" +
+          "- Vulnerability patching, IT support and documentation.";
+      } else if (text.includes("experience") || text.includes("work")) {
+        reply =
+          "Work experience:\n" +
+          "- Network Support at Omnicom System Corporation (Oct 2025 – Present): support for environments integrated with STMicroelectronics, including RMR STP and Palo Alto migrations.\n" +
+          "- IT Specialist at Canviz IT and Communication Services (Jun 2024 – Present): structured cabling, on-site support, OS and application deployment, and troubleshooting.\n" +
+          "He also completed a 1080-hour internship at STMicroelectronics (DTIT Infrastructure Solutions).";
+      } else if (text.includes("project")) {
+        reply =
+          "Selected projects:\n" +
+          "- CCTV installation and relocation (FEU Silang)\n" +
+          "- Structured cabling installation (KWater)\n" +
+          "- Network refresh Phase 2 structured cabling (Asian Institute of Management)\n" +
+          "- Biometrics & access control installation and configuration (AIM).";
+      } else if (text.includes("cert") || text.includes("certificate")) {
+        reply =
+          "Key certifications:\n" +
+          "- Google IT Support Professional (2024)\n" +
+          "- Alantek Open Cabling Installer – AOC1 (2024)\n" +
+          "- Fortinet Certified Fundamentals (2025)\n" +
+          "- Fortinet Certified Associate (2025).";
+      } else if (text.includes("education") || text.includes("school") || text.includes("graduate")) {
+        reply =
+          "Education:\n" +
+          "Bachelor of Industrial Technology, Major in Computer Technology, from Batangas State University JPLPC-Malvar Campus (Cum Laude, 2020–2024).";
+      } else if (text.includes("contact") || text.includes("email") || text.includes("phone")) {
+        reply =
+          "You can contact Jerwin via:\n" +
+          "- Phone: 0995-363-4632\n" +
+          "- Email: jerwinvivas011@gmail.com\n" +
+          "- Location: Tanauan City, Batangas, Philippines.\n" +
+          "You can also use the Email / Call buttons on this page.";
+      } else if (text.includes("hello") || text.includes("hi") || text.includes("hey")) {
+        reply =
+          "Hello! Ask me anything about Jerwin’s network skills, experience, projects, certifications, or how to contact him.";
+      }
+
+      setTimeout(() => sendBotMessage(reply), 350);
+    }
+  </script>
+</body>
+</html>
